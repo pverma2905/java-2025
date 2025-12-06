@@ -1,0 +1,6 @@
+1)Type of progrmming language??
+=>low level progrmming language:-
+=>assembly language
+=>high level language
+=>procedual language
+=>functional language

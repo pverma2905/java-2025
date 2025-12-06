@@ -1,0 +1,15 @@
+1)what is abstraction??
+hide the implementation detail and share the detail
+
+2)type of abstraction??
+1)abstraction classes
+2)interfaces
+
+3)abstract class??
+it define with abstract keyword
+method are also abstract without body with abstract name
+method with body also exist in abstract class
+can not instantiate (create object) directly
+does not create object of abstract class
+
+child class of abstract method either abstract class or implement parent class method

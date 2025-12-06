@@ -1,0 +1,24 @@
+1)List??
+list is the sub interface of the java collection framework that represent an order collection of element and provide indexed based access to element
+
+2)feature of list??
+=>ordered collection data
+=>indexed based
+=>allow duplicate
+=>dynamic resizing
+=>implement collection interface 
+
+3)common implement classes under list??
+=>ArrayList
+=>LinkedList
+=>Vector
+=>Stack
+
+4)common methods of list??
+add(element)
+add(int index,element)
+get(int index)
+set(int index, element)
+remove(int index)
+indexof(object o)
+lastIndexOf(object o)

@@ -1,0 +1,31 @@
+1)what is collection??
+it is a group of objects
+
+2)collection framework??
+it is a toolbox of managing group of objects
+
+3)list of tools??
+List
+Queue
+Map
+Set
+
+4)differnce b/w array and collection??
+array:- 
+fixed size
+same data type
+lack readymade for common operation 
+
+collection:-
+dynamic size
+hetrogenous data type
+many readymade for common operation
+
+
+
+
+
+
+
+
+

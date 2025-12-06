@@ -1,0 +1,35 @@
+1)map??
+Map is an object that maps keys to values it is part of java collection framework but does not extend the collection interface
+
+Each key in a map is unique, but values can be duplicate
+
+
+2)key feature of map?
+1)stores data in key-value pairs
+2)key must be unique
+3)value can be duplicate
+4)Does not maintain order (unless using LinkedHashMap or TreeMap) 
+5)Useful for fast lookup based on key
+6)commonly used when you want to associate a value with key
+
+3)common implementing classes??
+1)HashMap
+2)LinkedHashMap
+3)TreeMap
+4)Hashtable
+
+
+4)common methods of map??
+put(k key, v value)
+get(object key)
+remove(object key)
+containsKey(Object key)
+containsValue(Object key)
+keySet()
+values()
+entrySet()
+
+5)map loop?
+ for (Map.Entry<Integer, String> entry : userMap.entrySet()) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }

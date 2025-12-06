@@ -1,0 +1,22 @@
+1)set?
+set is the part of java colection framework that represent collection of unique element.
+it does not allow duplicate element and does not maintain intersion order (except in some implementation)
+
+2)feature of set??
+=>no duplicate allow
+=>unorder collection
+=>null value
+=>implement the collection interface
+
+3)common implement classes under set??
+1)HashSet
+2)LinkedHashSet
+3)TreeSet
+
+4)common methods of set interface?
+add(Ele)
+remove(Object o)
+contains(Object o)
+size()
+clear()
+isEmpty()

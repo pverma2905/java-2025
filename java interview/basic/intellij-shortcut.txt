@@ -1,0 +1,4 @@
+1)for copy the same line --- ctrl + d
+2)sout    
+3)psvm 
+4)right click generate 

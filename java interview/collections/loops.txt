@@ -1,0 +1,18 @@
+1)For each loops?
+ for (Object user : users) {
+        System.out.println(user);
+    }
+
+2)for loop??
+for (int i = 0; i < users.size(); i++) {
+            System.out.println(users.get(i));
+        }
+
+3) iterator??
+Iterator<String> it = users.iterator();
+        while (it.hasNext()) {
+//            System.out.println(it.next());
+            if (it.next().equals("Bob")) {
+                it.remove();
+            }
+        }

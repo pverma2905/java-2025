@@ -1,0 +1,18 @@
+1)constructor???
+it initialize the object
+
+2)
+
+3)record provide??
+constructor,
+getter,
+toString method
+
+
+4)what is refrence and object??
+
+Car c1 == refrence
+
+new Car("test",123) === object
+
+5)constructor overloading??

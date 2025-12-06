@@ -1,0 +1,119 @@
+1)what is java??
+=>it is platflorm indenpence
+=>it is a highlevel object oriented langauage
+=>Robust and secure
+=>Multithreaded
+=>Rich api and libraries
+=>Simple and Familar
+
+you can create a web app, android app, desktop software, enterprise system, games
+
+2)what is jdk jre jvm??
+=>jdk-> java development kit
+develop for java appalication and run it help
+
+=>jre-> java runtime environment
+java app ko run karte waqt jo kuch bhi hoata hai vo jre provide karta hai 
+
+=>jvm-> java virtual machine
+it run the java byte code
+
+JRE-> JVM + standard libraries
+
+JDK=> JRE + development tools(java, javac)
+
+javaprogram -> compile(javac) -> .class file(bytecode) -> jre(run file) -> output
+
+3)WORA??
+Write once run anywhere
+
+4)why java is platflorm indenpence??
+because .class file
+
+5)public static void main??
+public -> anyone can call
+static -> if we call without object creation
+void-> return type
+main-> method ka naam
+
+6)template string??
+System.out.println(STR."Hello \{name}");
+
+7)constant variable??
+ final int MAX_SPEED = 120;
+
+8)data type in java??
+A data type defines what kind of data a variable can store.
+
+Example:
+    int age = 25;        → age is an integer
+    String name = "Faisal"; → name is text
+
+💡 Think of it as the "shape" or "category" of the data.
+*/
+
+/*
+=============================================
+🔹 Categories of Data Types in Java
+=============================================
+
+1️⃣ Primitive Data Types (8 total)
+---------------------------------------------
+These are the most basic types, directly stored in memory.
+
+| Type     | Size           | Example                  |
+|-----------|----------------|--------------------------|
+| byte     | 8-bit          | byte b = 10;             |
+| short    | 16-bit         | short s = 200;           |
+| int      | 32-bit         | int age = 25;            |
+| long     | 64-bit         | long views = 1_000_000L; |
+| float    | 32-bit (decimal) | float pi = 3.14f;      |
+| double   | 64-bit (decimal) | double price = 99.99;  |
+| char     | 16-bit Unicode | char grade = 'A';        |
+| boolean  | 1-bit (true/false) | boolean isActive = true; |
+
+2️⃣ Non-Primitive Data Types
+---------------------------------------------
+Examples: String, Arrays, Classes, Interfaces
+These are created by the programmer or Java itself.
+*/
+9)while and do-while ??
+while:-if condion fail not run
+
+ // While
+        int num = 0;
+        while (num > 0) {
+            System.out.println("Num: " + num);
+            num--;
+        }
+do-while:- it run minimum one time if condion fail
+
+ // Do While
+        int n = 0;
+        do {
+            System.out.println("n: " + n);
+            n--;
+        } while (n > 0);
+
+
+
+10) Break Abnd Continue??
+for (int i = 0; i < 10; i++) {
+            if (i == 3) continue;
+            if (i == 7) break;
+            System.out.println("Count: " + i);
+        }
+
+        output:- 0,1,2,4,5,6
+
+11)switch statement??
+String day = "Saturday";
+        switch (day) {
+            case "Monday" -> System.out.println("Start of the week");
+            case "Friday" -> System.out.println("Last day of the week");
+            default -> System.out.println("Enjoy weekend");
+        }
+
+12)in switch statement which data type we pass??
+we pass int, string, enum        
+

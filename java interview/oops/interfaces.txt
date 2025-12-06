@@ -1,0 +1,18 @@
+1)what is interfaces??
+add interfaces keyword in place of class keyword
+it is like a blueprint there we declare methods
+body of methods are not allow
+
+in latest version of java we give the body of java by using keyword default
+
+2)implements??
+
+in class we implements the interfaces
+
+and implemnts the methods
+and if we don't want to implements the methods then we give the abstract of class
+
+multiple interfaces we can implements but multiple classes you can't extend
+
+
+3)difference b/w abstract class and interfaces??

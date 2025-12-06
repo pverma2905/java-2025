@@ -1,0 +1,32 @@
+1)inheritence??
+a class can acquiure a property of another class
+it acquiure a not private field of another class
+By using this we acheive a code reusibility
+
+
+2)types of inheritence??
+single         ---java support
+multilevel     ---java support
+heirarchical   ---java support
+multiple  - no allow for ambiguity  (java not support)
+
+
+3)why multiple inheritence is not used??
+if there are two classes that have same method name and both are inherited in child class in multiple inheritence then it create a ambiguity for java compiler
+
+4)Note:-
+classes se multiple inheritence not acheive
+but multiple inheritence acheive by interface
+
+5)super??
+it can access the parent class contructor, methods in child class
+
+6)this??
+it can access the current class property
+
+7)this can access thee parent class and class property??
+in inheritence we can access 
+
+8)override?
+@override
+

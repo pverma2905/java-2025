@@ -1,0 +1,3 @@
+1)generics ??
+Generics allow classes, interface and method to operate or any data type while providing type safety and reusability
+it is used for type safe  

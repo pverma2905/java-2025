@@ -1,0 +1,47 @@
+1)what is object??
+everthing represent in the formof object
+object are the instance of the classes
+
+creating object is called instantiate
+
+2)what is Class??
+class is like a blue print, object is a real thing built from that blueprint
+
+class is a blueprint for objects. class has properties and behaviour
+properties - it is a variable
+behaviour - methods
+
+
+
+3)oop principle??
+encapsulation
+abstraction
+inheritence
+polymorphism
+
+4)encapsulation??
+it hide the data
+
+5)abstraction??
+hide the implmentation detail
+
+6)inheritence?
+it reuseibility acheive the data
+
+7)polymorphism??
+one to many forms
+
+8)best practice??
+Each class create a seprate file
+
+9)intance??
+it is a object of class
+
+10)important classes??
+Scanner--   import java.util.Scanner;
+Date-  import java.util.Date;
+Math-  import java.lang
+File - import java.io
+Wrapper classes
+String
+

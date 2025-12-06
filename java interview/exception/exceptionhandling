@@ -1,0 +1,33 @@
+1)exception handling??
+the exception handling in java is one of the mechanism to handle the run time error so that normal flow of the application can be maintained
+
+2)what is exception??
+in java exception is an event the disrupt the normal flow of the program. it is an object which is thrown at runtime
+
+3)Advantage of exception handling??
+the core advantage of exception handling is to maintain the normal flow of the application
+
+4)type of exception??
+there are mainly two type of exception
+=>checked exception
+=>unchecked exception
+=>error
+where error is considered as unchecked exception
+
+5)checked exception??
+the classes that extend throwable class except runtime exceptiom and error are known as checked exception
+eg:- sqlexception, ioexception checked exception are checked at compile time
+
+6)unchecked exception??
+the classes that extend runtime exception are known as unchecked exception
+eg:- arithmetic exception, null pointer exception, array index out of bound exception etc
+unchecked exception are checked at runtime
+
+7) error??
+error is rerecoverable 
+eg:- outofmemoryerror, virtualmachine error, Assertion error etc
+
+7)how to handle exception??
+there are mainly 5 keywords to handle exception in java
+
+

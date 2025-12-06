@@ -1,0 +1,16 @@
+1)what is polymorphism??
+
+2)type of polymorphism??
+compile time polymorphism
+run time polymorphism
+
+
+3)compile time polymorphism??
+same method differnt type of parameter is called method overloading
+@override
+
+4)run time polymorphism??
+same method name differnt implementation in child class
+
+
+
