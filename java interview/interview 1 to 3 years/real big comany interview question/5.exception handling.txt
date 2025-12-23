@@ -1,0 +1,89 @@
+1️⃣ What is an Exception?
+An exception is an unexpected event that occurs during program execution and disrupts the normal flow of the program.
+Examples:
+=>Dividing by zero
+=>Accessing null reference
+=>File not found
+
+Exceptions are handled using:
+try, catch, finally, throw, throws.
+
+2️⃣ Checked vs Unchecked Exception
+✔ Checked Exception
+Checked at compile time
+Must be handled using try/catch or throws
+
+Examples:
+IOException
+SQLException
+ClassNotFoundException
+
+✔ Unchecked Exception
+Checked at runtime
+Subclasses of RuntimeException
+
+Examples:
+NullPointerException
+ArithmeticException
+ArrayIndexOutOfBoundsException
+
+3️⃣ Difference between throw vs throws
+Feature	              throw	                                throws
+Usage	              Used to throw an exception manually	Used to declare an exception
+Where used	          Inside method	                        Method signature
+Count	              Can throw only one exception	        Can declare multiple exceptions
+Example	              throw new Exception();	            void m() throws Exception
+
+4️⃣ What is finally block?
+finally block is used to execute important cleanup code, such as:
+=>Closing files
+=>Closing database connections
+=>Releasing resources
+
+It executes whether exception occurs or not.
+
+5️⃣ Can finally block be skipped?
+Yes, only in rare cases:
+=>System.exit() is called
+=>JVM crashes
+=>Power failure / hardware shutdown
+
+Otherwise, finally always executes.
+
+6️⃣ What is a Custom Exception?
+A custom exception is a user-defined exception created by extending Exception or RuntimeException.
+Example:
+class AgeException extends Exception {
+    public AgeException(String msg) {
+        super(msg);
+    }
+}
+Used when you want your own business-logic error.
+
+7️⃣ What is NullPointerException (NPE)?
+NullPointerException occurs when a program tries to use a null object reference.
+Example:
+String s = null;
+s.length();  // NPE
+
+8️⃣ What is ClassNotFoundException?
+This exception occurs when you try to load a class at runtime using Class.forName() or ClassLoader, and the JVM cannot find the class file (.class).
+It is a checked exception.
+
+9️⃣ What is OutOfMemoryError?
+OutOfMemoryError occurs when the JVM runs out of heap memory and cannot allocate more objects.
+Example:
+=>Huge array creation
+=>Memory leak
+It's an Error, not an exception.
+
+🔟 Difference: Error vs Exception
+Feature	               Error	                               Exception
+What is it?	           Serious problem	                       Recoverable issue
+Can be handled?	       Mostly not	                           Yes (try/catch)
+Comes from	           java.lang.Error	                       java.lang.Exception
+Examples	           OutOfMemoryError, StackOverflowError	   IOException, NullPointerException
+Recovery	           Not possible	                           Possible
+
+Errors → JVM-level
+Exceptions → Application-level

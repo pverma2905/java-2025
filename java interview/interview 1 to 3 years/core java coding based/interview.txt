@@ -1,0 +1,220 @@
+🔥 1. Java Basics & Control Statements
+1)✔ Print numbers / patterns
+2)Print Fibonacci series
+3)Check prime number
+4)Reverse a number
+5)Palindrome number
+6)Armstrong number
+7)Factorial (recursive + iterative)
+8)Swap 2 numbers without third variable
+9)Find GCD / LCM
+10)Count digits in a number
+
+🔥 2. Strings (Most Asked Topic)
+1)Reverse a string
+2)Check string palindrome
+3)Count vowels and consonants
+4)Find duplicate characters in a string
+5)Remove duplicates from a string
+6)Find frequency of each character
+7)Check anagram
+8)Find first non-repeated character
+9)Reverse each word in sentence
+10)Longest substring without repeating characters
+11)Convert String to int without using parseInt()
+12)Check if string contains only digits
+
+🔥 3. Arrays
+1)Find smallest & largest element
+2)Reverse an array
+3)Find duplicate elements
+4)Remove duplicates
+5)Check two arrays are equal
+6)Sort an array manually (bubble/selection)
+7)Find missing number
+8)Find second largest element
+9)Merge two sorted arrays
+10)Rotate array left/right
+11)Find frequency of each element
+12)Move zeros to end
+13)Find pair whose sum is X
+14)Kadane’s Algorithm (max subarray sum)
+
+🔥 4. Collections (ArrayList, HashMap, Set, etc.)
+*******ArrayList*******
+1)Remove duplicates
+2)Reverse ArrayList
+3)Sort list of objects using Comparator
+4)Convert list to map
+5)Find frequency using Map
+6)Filter even numbers using Stream
+
+********Set***********
+1)Find duplicates using Set
+2)Use TreeSet for sorting
+3)Convert Set → List and vice versa
+
+*******HashMap**************
+1)Iterate HashMap in 5 ways
+2)Sort HashMap by value / key
+3)Find frequency of each element
+4)Find first repeated / non-repeated element
+5)Convert Map → List
+6)Detect duplicate keys
+
+🔥 5. Java Stream API (Java 8)
+
+Find even numbers using Stream
+
+Count frequency using Collectors.groupingBy
+
+Convert List of objects → Map
+
+Find second highest element
+
+Sort list using Stream
+
+Find first non-repeated character using Stream
+
+Sum of numbers using reduce()
+
+flatMap() example (list of lists → single list)
+
+Find common elements between lists
+
+Partition odd/even numbers
+
+🔥 6. OOP & Classes
+
+Create class + constructor
+
+Implement deep copy
+
+Override equals() & hashCode()
+
+Implement custom Comparator
+
+Method overloading vs overriding examples
+
+Immutable class implementation
+
+Singleton class implementation (Thread-safe)
+
+🔥 7. Recursion
+
+Factorial
+
+Fibonacci
+
+Reverse string using recursion
+
+Sum of digits
+
+Tower of Hanoi
+
+Print all permutations of a string
+
+Generate subsets / power set
+
+🔥 8. Searching & Sorting
+
+Linear search
+
+Binary search
+
+Bubble sort
+
+Selection sort
+
+Insertion sort
+
+Quick sort
+
+Merge sort
+
+🔥 9. Linked List (Coding)
+
+Detect cycle (Floyd’s algorithm)
+
+Reverse linked list
+
+Find middle element
+
+Remove nth node from end
+
+Merge two sorted linked lists
+
+Check palindrome linked list
+
+Find length of linked list
+
+🔥 10. Stack & Queue
+Stack:
+
+Implement stack using array
+
+Implement stack using LinkedList
+
+Reverse a string using stack
+
+Check balanced parentheses
+
+Next greater element
+
+Queue:
+
+Implement queue using array
+
+Implement circular queue
+
+Queue using two stacks
+
+Generate binary numbers with queue
+
+🔥 11. Trees
+
+Inorder / Preorder / Postorder traversal
+
+Level-order traversal (BFS)
+
+Find height of tree
+
+Count nodes / leaf nodes
+
+Check if tree is balanced
+
+Lowest Common Ancestor (LCA)
+
+Mirror of a binary tree
+
+🔥 12. Graph
+
+BFS
+
+DFS
+
+Detect cycle in graph
+
+Find connected components
+
+Shortest path (Dijkstra BFS)
+
+🔥 13. Multithreading
+
+Create thread (Thread class & Runnable)
+
+Synchronization example
+
+Producer-consumer problem
+
+Deadlock example
+
+Thread-safe Singleton
+
+🔥 14. File Handling
+
+Read file using FileReader
+
+Write into file using FileWriter
+
+Count words / lines in file

@@ -1,0 +1,57 @@
+1)mapper??
+it convert dto to entity (client to server)
+entity to dto (server to client)
+
+
+
+2)DTO??
+Transfers Data Between Client and Server
+Used in request & response
+Hides entity fields
+Improves security
+
+3)controller??
+Accepts UserDTO
+Calls service
+
+4)Service
+Business Logic Layer
+Calls repository
+Applies validations & rules
+Transaction management
+
+5)CLIENT ➜ SERVER (REQUEST FLOW)
+CLIENT
+  (JSON Request)
+        ↓  HTTP Request (POST / GET)
+SERVER
+        ↓
+Controller
+  (receives CategoryDTO)
+        ↓
+Service
+        ↓
+Mapper
+  (DTO → Entity)
+        ↓
+Repository
+        ↓
+Database
+
+6)SERVER ➜ CLIENT (RESPONSE FLOW)
+Database
+        ↑
+Repository
+        ↑
+Service
+        ↑
+Mapper
+  (Entity → DTO)
+        ↑
+Controller
+SERVER
+        ↑
+CLIENT
+  (JSON Response)
+
+

@@ -1,0 +1,150 @@
+⭐ Intermediate Level Questions
+
+1. How does HashMap work internally?
+HashMap stores data in the form of key-value pairs using an internal array called table[].
+Steps when we call:
+map.put(key, value);
+=>HashMap calculates hash = hashCode(key)
+=>Hash is compressed into index = hash % array_length
+=>If bucket is empty → insert node
+=>If bucket already has nodes → collision handling
+=>In Java 8, if chain length > 8 → linked list becomes Red-Black Tree for faster access.
+
+2. What is hashing? What is hashCode()?
+✔ Hashing
+Technique of converting an object into an integer using a function (hash function).
+Used for fast retrieval.
+
+✔ hashCode()
+A method in Object class that returns an integer hash value for an object.
+HashMap uses hashCode to locate bucket.
+
+3. What is equals() and hashCode() contract?
+If two objects are equal according to equals():
+→ They must have the same hashCode().
+But if two objects have same hashCode():
+→ They may or may not be equal.
+
+4. Why should you override hashCode() when overriding equals()?
+Because HashMap:
+First compares hashCode()
+Then compares equals()
+If equals() is overridden but hashCode() is not, same objects may go to different buckets, causing wrong behavior.
+
+5. What is load factor and initial capacity in HashMap?
+Initial Capacity → size of internal array (default 16)
+Load Factor → measure of fullness before resizing happens (default 0.75)
+Resize happens when:
+size > capacity * loadFactor
+Example:
+16 * 0.75 = 12 elements → rehashing starts
+
+6. What happens when two keys have the same hashCode?
+This is called a collision.
+Steps:
+Both keys go to the same bucket.
+HashMap compares equals():
+If equal → value is updated
+If not equal → key is added in LinkedList/TreeNode
+
+7. What is rehashing?
+When number of elements exceeds threshold (capacity × load factor), HashMap doubles its size and recalculates index for all keys.
+This process is called rehashing.
+
+8. What is collision? How HashMap handles collision?
+✔ Collision:
+When two keys produce the same bucket index.
+
+✔ HashMap handles collision using:
+LinkedList (Java 7 and below)
+LinkedList + Red-Black Tree (Java 8+)
+If bucket size > 8 → tree
+If size < 6 → convert tree back to list
+
+9. Difference between HashMap and LinkedHashMap
+HashMap	                       LinkedHashMap
+No order	                   Maintains insertion order
+Faster	                       Slightly slower
+Uses hashing only	           Uses hashing + doubly linked list
+Null keys allowed	           Null keys allowed
+
+10. Difference between LinkedHashMap and TreeMap
+LinkedHashMap	                       TreeMap
+Maintains insertion order	           Maintains sorted order
+Faster (O(1))	                       Slower (O(log n))
+Allows null key	                       Does NOT allow null key
+Uses linked list	                   Uses Red-Black Tree
+
+11. What is ConcurrentHashMap? How is it different from HashMap?
+✔ ConcurrentHashMap:
+A thread-safe map that allows concurrent read and write.
+✔ Differences:
+HashMap	ConcurrentHashMap
+Not thread-safe	Thread-safe
+Can throw ConcurrentModificationException	No exception
+Allows null key/value	Does NOT allow null
+Whole map locked in syncMap()	Uses segment + bucket-level locking
+
+12. Why ConcurrentHashMap is faster than Hashtable?
+Hashtable	ConcurrentHashMap
+Locks the entire map	Locks only part (bucket/segment)
+Slow in multithreading	Very fast
+Single thread can enter	Multiple threads can enter
+Reason: Fine-grained locking instead of global lock.
+
+13. What is CopyOnWriteArrayList?
+A thread-safe version of ArrayList where every write operation creates a new copy of the list.
+
+14. When to use CopyOnWriteArrayList?
+Best used when:
+Reads are more frequent than writes
+Example:
+Caches
+Subscription lists
+Event listeners
+Write = costly
+Read = very fast
+
+15. Difference between fail-safe and fail-fast iterators (ConcurrentHashMap context)
+Fail-Fast	Fail-Safe
+Throws ConcurrentModificationException	No exception
+Works on actual collection	Works on a copy of data
+Example: ArrayList, HashMap	Example: ConcurrentHashMap
+
+16. How TreeMap works internally?
+TreeMap stores keys in sorted order using a Red-Black Tree.
+Insert → O(log n)
+Search → O(log n)
+Delete → O(log n)
+
+17. Can we store null in TreeMap?
+Null key → NOT allowed (throws NullPointerException)
+Null values → allowed
+Reason: TreeMap needs to compare keys (sorting).
+Null cannot be compared.
+
+18. Why HashSet uses HashMap internally?
+Because HashMap provides:
+Fast insertion
+Unique keys
+Constant time performance
+HashSet stores element as key and a dummy value (new Object()).
+
+19. Why TreeSet uses TreeMap internally?
+Because TreeMap provides:
+Sorted order
+Unique keys
+TreeSet stores elements as keys in TreeMap.
+
+20. What is PriorityQueue?
+A queue where elements are ordered based on priority, not insertion order.
+Internally uses:
+Binary Heap (min-heap or max-heap)
+
+21. Difference between ArrayDeque and LinkedList?
+ArrayDeque	                       LinkedList
+Faster	                           Slower
+Uses dynamic array	               Uses doubly linked list
+No memory overhead	               More memory overhead
+Preferred for stack/queue	       Not recommended unless using LinkedList features
+Doesn’t allow null	               Allows null

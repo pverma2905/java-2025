@@ -1,0 +1,119 @@
+1️⃣ What is a Lambda Expression?
+A lambda expression is an anonymous function (no name, no return type, no modifiers).
+It provides a shorter way to write methods.
+Example:
+(x, y) -> x + y
+
+Used mainly in:
+Functional interfaces
+Streams
+Collections operations
+
+2️⃣ What is a Functional Interface?
+A functional interface has exactly one abstract method.
+Examples:
+Runnable → run()
+Callable → call()
+Comparator → compare()
+Function, Predicate, etc.
+Functional interfaces allow usage of lambda expressions.
+
+3️⃣ Examples of Functional Interfaces
+✔ Runnable
+Runnable r = () -> System.out.println("Running");
+
+✔ Callable
+Callable<Integer> c = () -> 10;
+
+✔ Comparator
+Comparator<Integer> comp = (a, b) -> a - b;
+
+4️⃣ What is Stream API?
+Stream API is used to process collections of data in a functional way.
+Features:
+Filtering
+Mapping
+Sorting
+Reducing
+Parallel processing
+
+Streams do NOT store data — they process data from collections.
+
+5️⃣ Difference between map() vs flatMap()
+✔ map()
+Converts (transforms) each element
+One input → one output
+Example:
+List<String> names → List<Integer> lengths
+
+✔ flatMap()
+Flattens nested structure
+One input → multiple outputs
+Removes internal lists
+Example:
+List<List<Integer>> → List<Integer>
+
+6️⃣ What is Optional?
+Optional is a container object introduced in Java 8 to avoid NullPointerException.
+It may contain:
+=>a value
+=>or no value (empty)
+Example:
+Optional<String> name = Optional.of("John");
+
+7️⃣ Why use Optional?
+To avoid:
+null checks
+NullPointerException
+Ugly boilerplate code
+
+Benefits:
+More readable
+More safe
+More functional-style programming
+
+8️⃣ What is a Method Reference?
+Method reference is a short form of lambda expression that refers to an existing method.
+Types:
+=>Static method → ClassName::methodName
+=>Instance method → obj::methodName
+=>Constructor → ClassName::new
+Example:
+List.forEach(System.out::println);
+
+9️⃣ What are default & static methods in an interface?
+✔ Default method
+Method with body inside an interface
+Introduced in Java 8
+Example:
+default void show() { }
+
+✔ Static method
+Static utility methods inside interface
+Example:
+static void print() { }
+
+Reason for adding them:
+➡ To avoid breaking old code while adding new features.
+
+🔟 What are Predicate, Function, Supplier, Consumer?
+These are built-in functional interfaces in Java 8.
+✔ Predicate<T>
+Checks a condition → returns boolean.
+Example:
+Predicate<Integer> p = x -> x > 10;
+
+✔ Function<T, R>
+Takes input T → returns output R.
+Example:
+Function<String, Integer> f = s -> s.length();
+
+✔ Supplier<T>
+No input → returns output T.
+Example:
+Supplier<Double> s = () -> Math.random();
+
+✔ Consumer<T>
+Takes input T → returns nothing (void).
+Example:
+Consumer<String> c = s -> System.out.println(s);

@@ -1,0 +1,20 @@
+1)what is functional Interface?
+A Functional Interface in Java is an interface that contains exactly one abstract method.
+It can have any number of default, static, or private methods — but only one abstract method.
+
+ex)@FunctionalInterface
+interface MyInterface {
+    void show();  // only one abstract method are allowed
+    void m2();   // ❌ Error: more than one abstract method
+}
+
+key Points:-
+=>it can have only one abstract method
+=>it can include any number of default and static methods
+=>it is mainly used with lambda expression
+=>Introduced in java 8 to support functional programming 
+
+2)inbuilt Functional Interface??
+=>Runnable Interface
+=>Callable Interface
+=>Action Listener

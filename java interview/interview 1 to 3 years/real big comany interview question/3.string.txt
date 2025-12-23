@@ -1,0 +1,120 @@
+1)Why is String immutable?
+String is immutable because:
+
+Security
+Strings are used in passwords, URLs, file paths → making them immutable ensures they cannot be changed.
+
+Caching & String Pool
+Immutable strings allow JVM to store them safely in the pool.
+
+Thread Safety
+Multiple threads can share the same String without synchronization.
+
+Hashcode stability
+Strings are often used as keys in HashMap — immutable objects ensure hashCode doesn't change.
+
+2)What is String Pool?
+The String Pool is a special memory area inside the Heap where Java stores unique String objects.
+Example:
+String s1 = "Java";
+String s2 = "Java";  // stored in pool, no new object
+Both s1 and s2 point to the same object.
+
+3)Difference: String vs StringBuilder vs StringBuffer
+Feature	String	StringBuilder	StringBuffer
+Mutability	❌ Immutable	✔ Mutable	✔ Mutable
+Thread-safe	Yes (immutable)	❌ No	✔ Yes
+Performance	Slow for modifications	Fast	Slower (due to sync)
+Synchronization	No	No	Yes
+Usage:
+String: Constant text
+StringBuilder: Fast operations in single thread
+StringBuffer: Multi-threaded string operations
+
+4) What is intern() method?
+intern() puts a String into the String Pool and returns the pooled reference.
+Example:
+String s1 = new String("Java");
+String s2 = s1.intern();
+s2 now refers to the pooled "Java".
+
+5)equals() vs == in String
+equals()
+Checks content (value)
+Example: "Java".equals("Java") → true"
+
+==
+
+Checks reference equality (same memory object)
+Example:
+String s1 = "Java"; 
+String s2 = new String("Java");
+s1.equals(s2); // true
+s1 == s2;      // false
+
+6️⃣ What is hashCode() used for?
+hashCode() returns an integer that represents the memory-based hash value of an object.
+Used in:
+HashMap
+HashSet
+HashTable
+If two objects are equal, their hashCodes must be same.
+
+7) What is toString() method used for?
+toString() returns a String representation of an object.
+Example:
+public String toString() {
+    return "Employee{name=" + name + "}";
+}
+
+Used for:
+Printing objects
+Logging
+Debugging
+
+🔥 More Advanced String Questions
+8) Why override equals() and hashCode()?
+When using objects in HashMap / HashSet, the collection first checks:
+1)hashCode() → is object in same bucket?
+2)equals() → do objects have same value?
+If you override equals(), you must override hashCode() to ensure consistent behavior.
+
+Otherwise:
+Duplicate keys may appear
+Lookups may fail
+
+9)What is an Immutable Class?
+A class whose objects cannot be changed after creation.
+Features:
+=>Final class
+=>Private variables
+=>No setters
+=>Return copies instead of original objects
+Example: String, Integer, LocalDate
+
+10) How to create your own Immutable Class?
+Rules to write Immutable Class
+=>Mark class as final
+=>Make all fields private
+=>Do NOT provide setters
+=>Initialize fields via constructor
+=>For mutable fields → return deep copies
+
+Example of Custom Immutable Class
+public final class Student {
+    private final String name;
+    private final int age;
+
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+}

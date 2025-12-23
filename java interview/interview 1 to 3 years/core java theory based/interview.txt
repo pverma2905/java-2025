@@ -1,0 +1,151 @@
+🔥 1. Core Java Basics
+What is Java? Why is it platform-independent?
+JDK vs JRE vs JVM
+What is bytecode?
+What is JIT compiler?
+What are wrapper classes?
+Difference between == and equals()?
+What is String pool?
+Why String is immutable?
+StringBuilder vs StringBuffer
+What is a package?
+
+🔥 2. OOP Concepts
+What is Object-Oriented Programming?
+Explain: Abstraction, Encapsulation, Inheritance, Polymorphism
+What is method overloading vs overriding?
+What is constructor overloading?
+What is this and super keyword?
+What is an abstract class?
+What is an interface?
+Difference: Abstract class vs Interface
+Can we create object of interface? Why?
+What is multiple inheritance? Can Java support it?
+What is a constructor? What happens if you do not define one?
+
+🔥 3. Access Modifiers
+Public vs Private vs Protected vs Default
+Can constructor be private? (Singleton)
+Difference between final, finally, and finalize
+
+🔥 4. Java Memory Model
+Stack vs Heap memory
+What is garbage collection?
+How many types of class loaders?
+What is PermGen vs Metaspace?
+What is OutOfMemoryError?
+
+🔥 5. Collections Framework
+General Questions
+What is Collection and Collections (difference)?
+What is List, Set, Map?
+
+Differences:
+ArrayList vs LinkedList
+HashSet vs TreeSet
+HashMap vs TreeMap
+HashMap vs Hashtable
+
+ArrayList
+How ArrayList works internally?
+ArrayList default size?
+
+HashMap
+How HashMap works internally?
+What is hashing?
+What is load factor?
+How HashMap resolves collisions?
+What changed in HashMap in Java 8? (Tree nodes)
+
+Iterator
+What is Iterator?
+Fail-fast vs Fail-safe iterator
+
+🔥 6. Exception Handling
+What is an exception?
+Checked vs Unchecked exceptions
+What is try–catch–finally?
+What is throw vs throws?
+
+Custom exception
+What is NullPointerException?
+What is ClassNotFoundException vs NoClassDefFoundError?
+
+🔥 7. Java 8 Functional Programming
+What is functional interface?
+What is lambda expression?
+What is Stream API?
+Difference: map() vs flatMap()
+What is Optional? Why do we use it?
+What is method reference?
+
+🔥 8. Multithreading & Concurrency
+What is a thread?
+Difference between process and thread
+Ways to create thread?
+What is Runnable vs Thread?
+What is synchronized keyword?
+What is deadlock?
+What is race condition?
+What is volatile keyword?
+What is ExecutorService?
+Daemon vs User Thread
+
+🔥 9. JVM Internals
+Life cycle of Java program (compile → class loader → bytecode → JVM)
+JVM architecture (Class Loader, Memory Areas, Execution Engine)
+What is garbage collector?
+What are GC algorithms?
+What is reference: Strong vs Weak vs Soft
+
+🔥 10. Keywords & Language Features
+final keyword usage (variable, method, class)
+static keyword usage
+transient keyword
+synchronized
+volatile
+
+🔥 11. File Handling & Serialization
+What is serialization?
+What is serialVersionUID?
+How to make a class serializable?
+What is transient keyword?
+
+🔥 12. JDBC Basics
+Steps to connect to database
+Statement vs PreparedStatement
+What is ResultSet?
+SQL questions for freshers:
+What is primary key?
+What is foreign key?
+What are joins?
+What is normalization?
+
+🔥 13. Spring Boot (0–3 years level)
+What is Spring Boot?
+What is Dependency Injection?
+What is Autowiring?
+@Component vs @Service vs @Repository
+What is @RestController?
+GET vs POST vs PUT vs DELETE
+What is JPA / Hibernate?
+What is Entity?
+What is @RequestBody and @PathVariable?
+What is Spring Boot Starter?
+What is application.properties / YAML?
+
+🔥 14. Microservices Basics (If interview includes it)
+What is Microservice?
+Monolithic vs Microservice
+What is REST API?
+What is JSON?
+What is Postman?
+What is API Gateway?
+What is load balancing?
+
+🔥 15. Common HR + Scenario Questions
+Explain your project architecture.
+Why did you choose Java?
+Challenges faced in your project.
+How do you improve performance?
+What is your strength in Java?

@@ -1,0 +1,143 @@
+1)What is OOP?
+OOP (Object-Oriented Programming) is a programming style where we design programs using objects and classes.
+It helps in:
+=>Reusability
+=>Less code
+=>Better security
+=>Easy maintenance
+OOP is based on 4 principles: Encapsulation, Inheritance, Polymorphism, Abstraction.
+
+2)What is Class & Object?
+Class
+A class is a blueprint or template that defines properties and behaviors.
+Example:
+class Car { String color; void start(){} }
+
+Object
+An object is a real instance of a class.
+Example:
+Car c = new Car();
+
+3) What is Inheritance?
+Inheritance allows one class to acquire properties and methods of another class.
+Parent → Child
+it provide the Reusability,Code efficiency
+Example:
+class Animal {}
+class Dog extends Animal {}
+
+
+4) What is Polymorphism?
+Polymorphism = many forms.
+Two types:
+Compile-time polymorphism (Method Overloading)
+
+Runtime polymorphism (Method Overriding)
+
+Example of overriding:
+class A { void show(){ } }
+class B extends A { void show(){ } }
+
+5) What is Abstraction?
+Abstraction means showing only important details and hiding internal implementation.
+Example:
+You use a mobile, but you don’t know how internally it processes signals.
+
+In Java, abstraction is achieved using:
+Abstract classes
+Interfaces
+
+6) What is Encapsulation?
+Encapsulation means wrapping data and methods together and keeping data secure using private variables & getters/setters.
+Example:
+
+class Student {
+ private int age;
+ public void setAge(int age){ this.age = age; }
+ public int getAge(){ return age; }
+}
+
+7) Difference: Overloading vs Overriding
+Method Overloading
+Same method name
+Different parameters
+Compile-time polymorphism
+
+Same class
+Example:
+
+void sum(int a, int b)
+void sum(int a, int b, int c)
+
+Method Overriding
+Same method name
+Same parameters
+Runtime polymorphism
+Happens in inheritance
+Example:
+
+class A{ void show(){} }
+class B extends A{ void show(){} }
+
+8)Can constructor be overridden?
+❌ No, constructor cannot be overridden.
+
+Overriding requires inheritance + same method signature.
+Constructor is not inherited, so overriding is not possible.
+
+But constructors can be overloaded.
+
+9) Types of Inheritance in Java
+Java supports:
+=>Single
+One parent → One child
+
+=>Multilevel
+A → B → C
+
+=>Hierarchical
+One parent → many children
+
+Java does NOT support Multiple Inheritance using classes (because of ambiguity).
+But it supports multiple inheritance through interfaces.
+
+10) Difference: Abstract class vs Interface
+Feature	               Abstract Class	                     Interface
+Methods	               Can have abstract and non normal 	 Only abstract methods (before Java 8)
+                       methods                               (after java 7) default,                               static,private methods are added
+Variables	           Can have variables	                 Variables are public static final
+Constructor	           ✔ Can have constructor	            ❌ No constructor
+Multiple Inheritance   ❌ Not supported	                   ✔ Supported
+Use Case	           When classes are related	             When you define capabilities (behaviors)
+                                      
+Example abstract class:
+abstract class Animal { abstract void eat(); }
+
+Example interface:
+interface Flyable { void fly(); }
+
+
+interface:-
+1)it contains only abstract method (before java 8) but after java 7 default, static, private methods are added
+2)it support only multiple inheritance
+3)by default interface method are public and abstract
+4)by default interface variables are public static and final
+5)interface keyword is used to declare interface
+6)interface does not declare constructor 
+
+abstract class:-
+1)it contains only abstract and non abstract method
+2)it does not support multiple inheritance
+3)no any restriction
+4)no any restriction
+5)abstract keyword is used to declare abstract class
+6)abstract class can declare constructor 
+
+Example abstract class:
+abstract class Animal { abstract void eat(); }
+
+Example interface:
+interface Flyable { void fly(); }
+
+
+

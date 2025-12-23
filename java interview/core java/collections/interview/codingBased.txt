@@ -1,0 +1,155 @@
+1)Find duplicate elements in an array using Set
+int[] arr = {1, 2, 3, 2, 4, 5, 1};
+
+Set<Integer> seen = new HashSet<>();
+Set<Integer> duplicates = new HashSet<>();
+
+for (int num : arr) {
+    if (!seen.add(num)) { 
+        duplicates.add(num);
+    }
+}
+
+System.out.println(duplicates);  // [1, 2]
+
+2)Sort a list of objects using Comparator (Java 8 Lambda)
+class Student {
+    int id;
+    String name;
+    public Student(int id, String name) {
+        this.id = id; this.name = name;
+    }
+}
+
+List<Student> list = Arrays.asList(
+        new Student(3, "Aman"),
+        new Student(1, "Ravi"),
+        new Student(2, "Kiran")
+);
+
+list.sort((s1, s2) -> s1.id - s2.id);
+
+list.forEach(s -> System.out.println(s.id + " " + s.name));
+
+3)Remove duplicates from ArrayList
+List<Integer> list = Arrays.asList(1,2,3,2,4,1,5);
+
+List<Integer> unique = new ArrayList<>(new LinkedHashSet<>(list));
+
+System.out.println(unique);  // [1, 2, 3, 4, 5]
+
+4)Convert Map to List (keys + values)
+Map<Integer, String> map = Map.of(1,"A",2,"B",3,"C");
+
+List<Integer> keys = new ArrayList<>(map.keySet());
+List<String> values = new ArrayList<>(map.values());
+
+System.out.println(keys);     // [1,2,3]
+System.out.println(values);   // [A,B,C]
+
+5)Iterate over HashMap in 5 ways
+Map<Integer, String> map = Map.of(1,"A",2,"B",3,"C");
+
+// 1. For-each on entrySet
+for (Map.Entry<Integer,String> e : map.entrySet())
+    System.out.println(e.getKey()+"="+e.getValue());
+
+// 2. For-each on keySet
+for (Integer k : map.keySet())
+    System.out.println(k+"="+map.get(k));
+
+// 3. Iterator
+Iterator<Map.Entry<Integer,String>> it = map.entrySet().iterator();
+while (it.hasNext())
+    System.out.println(it.next());
+
+// 4. Java 8 forEach() method
+map.forEach((k,v) -> System.out.println(k+"="+v));
+
+// 5. Stream API
+map.entrySet()
+   .stream()
+   .forEach(e -> System.out.println(e.getKey()+"="+e.getValue()));
+
+6)Sort HashMap by key and by value
+Sort by key
+Map<Integer, String> map = new HashMap<>();
+map.put(3,"C"); map.put(1,"A"); map.put(2,"B");
+
+Map<Integer,String> sortedByKey = new TreeMap<>(map);
+
+System.out.println(sortedByKey);  // {1=A, 2=B, 3=C}
+
+Sort by value
+Map<Integer, String> map = Map.of(3,"C",1,"A",2,"B");
+
+List<Map.Entry<Integer,String>> list =
+        new ArrayList<>(map.entrySet());
+
+list.sort(Map.Entry.comparingByValue());
+
+System.out.println(list);
+
+7)Reverse a list without using reverse()
+List<Integer> list = new ArrayList<>(Arrays.asList(1,2,3,4,5));
+
+for (int i = 0, j = list.size()-1; i < j; i++, j--) {
+    Integer temp = list.get(i);
+    list.set(i, list.get(j));
+    list.set(j, temp);
+}
+
+System.out.println(list);  // [5,4,3,2,1]
+
+8)Find frequency of each element using Map
+int[] arr = {1,2,2,3,3,3};
+
+Map<Integer,Integer> freq = new HashMap<>();
+
+for (int num : arr) {
+    freq.put(num, freq.getOrDefault(num, 0) + 1);
+}
+
+System.out.println(freq);  // {1=1, 2=2, 3=3}
+
+9)Detect cycle in linked list (Floyd’s Algorithm)
+class Node {
+    int data;
+    Node next;
+    Node(int d) { data = d; }
+}
+
+public boolean hasCycle(Node head) {
+    Node slow = head, fast = head;
+
+    while (fast != null && fast.next != null) {
+        slow = slow.next; 
+        fast = fast.next.next;
+
+        if (slow == fast) return true; // cycle found
+    }
+    return false; // no cycle
+}
+
+10)Implement custom Comparator for sorting
+Sort by name length, then alphabetically:
+
+class Person {
+    String name;
+    Person(String name) { this.name = name; }
+}
+
+List<Person> list = Arrays.asList(
+        new Person("Ram"),
+        new Person("Abhishek"),
+        new Person("Avi")
+);
+
+Comparator<Person> custom = (p1, p2) -> {
+    int lenCompare = p1.name.length() - p2.name.length();
+    return (lenCompare != 0)
+            ? lenCompare
+            : p1.name.compareTo(p2.name);
+};
+
+list.sort(custom);

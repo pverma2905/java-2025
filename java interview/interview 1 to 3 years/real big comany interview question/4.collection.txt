@@ -1,0 +1,103 @@
+1️⃣ What is Collection vs Collections?
+Collection (Interface)
+Part of java.util package
+Root interface of the collection hierarchy
+Represents a group of objects
+Subinterfaces: List, Set, Queue
+
+Collections (Class)
+Utility class in java.util
+Provides static helper methods:
+=>sort()
+=>reverse()
+=>max()
+=>min()
+=>synchronizedList()
+
+👉 Collection = Interface
+👉 Collections = Utility class
+
+2️⃣ Difference between List, Set, Map
+Feature	            List	                Set	                   Map
+Stores	            Elements	            Unique elements	       Key-value pairs
+Order	            Ordered	                No guarantee (except   LinkedHashSet)	Keys not ordered
+Duplicates	        Allowed	                Not allowed	Keys not   allowed duplicates
+Implementations	    ArrayList, LinkedList	HashSet, TreeSet	   HashMap, LinkedHashMap
+
+3️⃣ ArrayList vs LinkedList
+Feature	                ArrayList	             LinkedList
+Internal structure	    Dynamic array	         Doubly linked list
+Access time	            Fast (O(1))	             Slow (O(n))
+Insert/Delete middle	Slow	                 Fast
+Memory usage	        Less	                 More (node pointers)
+Best for	            Read-heavy operations	 Insert/delete-heavy operations
+
+4️⃣ HashSet vs TreeSet
+Feature	                    HashSet	                    TreeSet
+Ordering	                No order	                Sorted elements (ascending)
+Underlying structure	    HashMap	                    Red-Black Tree
+Performance	                Faster (O(1))	            Slower (O(log n))
+Allows null	                Yes	                        No
+Use when	                Need fast lookup	        Need sorted data
+
+5️⃣ HashMap vs Hashtable
+Feature	                HashMap	                               Hashtable
+Thread-safe	            No	                                   Yes (synchronized)
+Performance	            Faster	                               Slower
+Allows null	            Yes (1 null key, many null values)	   No
+Legacy	                Modern	                               Legacy (before Java 1.2)
+Preferred	            Always	                               Rarely used today
+
+6️⃣ What is LinkedHashMap?
+LinkedHashMap maintains insertion order or access order.
+Features:
+=>Insertion order preserved
+=>Uses doubly-linked list + hash table
+=>Faster than TreeMap
+=>Used when order matters + fast lookup
+
+7️⃣ What is load factor?
+Load factor decides when HashMap should increase its size.
+Default value = 0.75
+
+Meaning:
+When HashMap is 75% full, it expands (rehashes).
+
+8️⃣ What is initial capacity?
+Initial capacity = number of buckets created initially in HashMap.
+Default = 16
+Formula for resizing:
+new capacity = old capacity * 2
+
+9️⃣ How does HashMap work internally?
+📌 Steps:
+=>HashMap computes hash(key)
+=>Finds bucket index using:
+index = hash(key) & (n - 1)
+
+=>If bucket is empty → insert Node
+=>If bucket has nodes → use linked list
+=>If linked list size > 8 → convert to TreeNode (Red-Black Tree)
+=>During resizing → all entries are rehashed
+
+Internally:
+=>Before Java 8 → only linked lists
+=>After Java 8 → linked list + tree (faster)
+
+🔟 What changed in HashMap in Java 8?
+Major improvements:
+1. Tree-based buckets (TreeNodes)
+When a bucket has more than 8 entries, it becomes Red-Black Tree
+Improves worst-case time from
+O(n) → O(log n)
+
+2. Better hash distribution
+Reduced collisions
+Optimized hash function
+
+3. Balanced tree operations
+Faster lookup
+Better handling of collision attacks
+
+4. Resize optimization
+Rehashing is faster and uses bit masking

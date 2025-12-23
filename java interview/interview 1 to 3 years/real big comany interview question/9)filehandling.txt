@@ -1,0 +1,79 @@
+✅ 1. What is Serialization?
+Serialization is the process of converting a Java object into a byte stream so it can be:
+=>Stored in a file
+=>Sent over a network
+=>Saved in a database
+It allows the object to be reconstructed later (deserialization).
+Example:
+ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("data.ser"));
+out.writeObject(obj);
+
+✅ 2. What is Serializable interface?
+Serializable is a marker interface (has no methods) that tells JVM:
+✔️ The object can be serialized and deserialized.
+❌ Without it → NotSerializableException.
+Example:
+class Employee implements Serializable {
+    int id;
+    String name;
+}
+
+✅ 3. What is serialVersionUID?
+serialVersionUID is a unique identifier used during deserialization to verify:
+➡️ The sender and receiver of a serialized object have compatible class versions.
+If serialVersionUID mismatches → InvalidClassException.
+Example:
+private static final long serialVersionUID = 1L;
+
+
+Why use it?
+Prevents errors if class structure changes
+Ensures version compatibility
+
+✅ 4. What is Externalization?
+Externalization is a custom serialization mechanism where the programmer controls:
+=>What data to serialize
+=>How it will be serialized
+=>How it will be deserialized
+
+Class must implement Externalizable.
+Example:
+class Employee implements Externalizable {
+    int id;
+    String name;
+
+    public void writeExternal(ObjectOutput out) throws IOException {
+        out.writeInt(id);
+        out.writeObject(name);
+    }
+
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        id = in.readInt();
+        name = (String) in.readObject();
+    }
+}
+
+
+✔️ More control
+✔️ More efficient
+❌ More code
+
+❗ Serializable vs Externalizable
+Feature	            Serializable	            Externalizable
+Control	            Automatic	                Manual control
+Performance	        Slower	                    Faster
+Methods	            No methods	                Must override readExternal(), writeExternal()
+Fields saved	    All non-transient fields	Only fields you choose
+
+✅ 5. What is transient keyword?
+transient is used to mark fields that should NOT be serialized.
+Example:
+class User implements Serializable {
+    String name;
+    transient String password;  // will not be serialized
+}
+Use cases:
+=>Passwords
+=>Sensitive information
+=>Temporary fields
+=>Cache data

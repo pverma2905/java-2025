@@ -1,0 +1,109 @@
+##################### Basic Level Questions ##############################
+
+1) What is the Java Collections Framework?
+Java Collections Framework (JCF) is a set of classes and interfaces that provide ready-made data structures (like List, Set, Map) and algorithms (sorting, searching).
+It helps to store, retrieve, and manipulate data efficiently.
+
+2)Difference between Collection and Collections?
+Collection	                        Collections
+Interface	                        Utility class
+Represents a group of objects	    Contains static methods (sort, reverse, etc.)
+Example: List, Set, Queue	        Example: Collections.sort(list)
+
+3)What is List, Set, and Map? Differences?
+Type	     Description	        Duplicate Allowed?	       Ordered?
+List	     Indexed collection	    Yes	                       Yes
+Set	         Unique elements	    No	                       Mostly No (depends on implementation)
+Map	         Key-Value pairs	    Keys: No, Values: Yes	   Depends on implementation
+
+4)Difference between Array and ArrayList?
+Array	                                ArrayList
+Fixed size	                            Dynamic size
+Works with primitives & objects	        Only objects
+No built-in methods	                    Many methods (add, remove, size)
+Fast access	                            Slightly slower
+
+5)Why is ArrayList better than arrays?
+✔ Dynamic size
+✔ Built-in methods (add, remove, contains)
+✔ Easy to manipulate
+✔ Part of Collections Framework
+
+6) Difference between ArrayList and LinkedList?
+ArrayList	                                 LinkedList
+Backed by array	                             Backed by doubly-linked list
+Faster for searching	                     Faster for insertion/deletion
+Slow for insert/delete in middle	         Efficient insertion/deletion anywhere
+Uses contiguous memory	                     Uses scattered memory
+
+7) Difference between HashSet and TreeSet?
+HashSet	                         TreeSet
+Unordered	                     Sorted (ascending)
+Uses HashMap internally	         Uses TreeMap internally
+Faster (O(1))	                 Slower (O(log n))
+Allows null	                     Does NOT allow null
+
+8) What is the difference between HashMap and Hashtable?
+HashMap	                                  Hashtable
+Not synchronized	                      Synchronized (thread-safe)
+Faster	                                  Slower
+Allows null key & values	              Does NOT allow null
+Introduced in Java 1.2	                  Very old (Java 1.0)
+
+9) Why HashMap allows one null key and Hashtable does not?
+Hashtable is synchronized, and historically designed to avoid null (safety reasons).
+HashMap was designed later with flexibility, so it allows:
+1 null key
+Multiple null values
+
+10) Is Map part of Collection framework?
+Yes.
+Map is part of the Java Collections Framework but does NOT extend the Collection interface.
+It’s a separate hierarchy.
+
+11) What are the main interfaces in the Collections Framework?
+✔ Collection
+ • List
+ • Set
+ • Queue
+
+✔ Map (separate hierarchy)
+
+Other important ones:
+✔ Iterator
+✔ Comparator
+✔ Iterable
+
+12) What is Iterator? How is it different from ListIterator?
+Iterator	                             ListIterator
+Works on List, Set, Map	                 Works only on List
+Traverses only forward	                 Traverses forward & backward
+Only remove() allowed	                 Can add(), remove(), set()
+Less powerful	                         More powerful
+
+13) Fail-fast vs Fail-safe iterators?
+Fail-Fast	                             Fail-Safe
+Throws ConcurrentModificationException	 Does NOT throw exception
+Works on actual collection	             Works on clone copy
+Example: ArrayList, HashMap iterators	 Example: CopyOnWriteArrayList, ConcurrentHashMap
+
+14) How to make a Collection read-only?
+Using:
+List<String> list = Collections.unmodifiableList(originalList);
+Others:
+unmodifiableSet()
+unmodifiableMap()
+Java 9+ also supports immutable collections:
+List.of("A", "B");
+
+15) What is a Comparable and Comparator? Differences?
+Comparable	                Comparator
+Used for default sorting	Used for custom sorting
+Present in class	        Present outside class
+compareTo() method	        compare() method
+Only one sorting	        Multiple sorting orders possible
+Package: java.lang	        Package: java.util
+
+
+
+

@@ -1,0 +1,132 @@
+**** 100 real interview questions (TCS, Infosys, Wipro, Cognizant, zensar, persistent, deloite) *****
+
+🔥 1. Core Java Basic Questions
+What is Java?
+What are features of Java?
+What is platform independence?
+What is JVM, JRE, JDK?
+What is bytecode?
+Difference between JDK 8 vs JDK 11?
+What is classpath?
+What is IDE?
+What are wrapper classes?
+What is autoboxing and unboxing?
+
+🔥 2. OOPs (Repeated in Every Interview)
+What is OOP?
+What is class & object?
+What is inheritance?
+What is polymorphism?
+What is abstraction?
+What is encapsulation?
+Difference: Overloading vs Overriding
+Can constructor be overridden?
+Types of inheritance in Java
+Difference: Abstract class vs Interface
+
+🔥 3. String & Important Classes
+Why is String immutable?
+What is String Pool?
+Difference between String, StringBuilder, StringBuffer
+What is intern() method?
+What is equals() vs == in String?
+What is hashCode() used for?
+What is toString() method used for?
+Why override equals() and hashCode()?
+What is immutable class?
+How to create your own immutable class?
+
+🔥 4. Collections Framework
+What is Collection vs Collections?
+Difference between List, Set, Map
+ArrayList vs LinkedList
+HashSet vs TreeSet
+HashMap vs Hashtable
+What is LinkedHashMap?
+What is load factor?
+What is initial capacity?
+How HashMap works internally?
+What changes in HashMap in Java 8? (TreeNodes)
+
+🔥 5. Exception Handling
+What is an exception?
+Checked vs Unchecked exception
+Difference: throw vs throws
+What is finally block?
+Can finally block be skipped?
+What is custom exception?
+What is NullPointerException?
+What is ClassNotFoundException?
+What is OutOfMemoryError?
+Difference: Error vs Exception
+
+🔥 6. Java 8 (Most Asked for Freshers)
+What is lambda expression?
+What is functional interface?
+Examples of functional interfaces (Runnable, Callable)
+What is Stream API?
+Difference: map() vs flatMap()
+What is Optional?
+Why use Optional?
+What is method reference?
+What is default & static methods in interface?
+What is Predicate, Function, Supplier, Consumer?
+
+🔥 7. Multithreading & Concurrency
+What is a thread?
+What is process vs thread?
+How to create a thread?
+Runnable vs Thread
+What is synchronization?
+What is deadlock?
+What is race condition?
+What is volatile keyword?
+What is ExecutorService?
+What is daemon thread?
+
+🔥 8. JVM & Memory Management
+JVM architecture components
+What is heap & stack memory?
+What is Garbage Collector?
+What is minor and major GC?
+What is ClassLoader?
+What are strong, weak, soft references?
+What is Metaspace?
+What causes memory leaks?
+What is finalize() method?
+How to improve memory performance?
+
+🔥 9. File Handling & Serialization
+What is serialization?
+What is Serializable interface?
+What is serialVersionUID?
+What is externalization?
+What is transient keyword?
+
+🔥 10. JDBC (Basic Questions)
+What is JDBC?
+Statement vs PreparedStatement
+What is ResultSet?
+What is driver in JDBC?
+Steps to connect to a database
+
+🔥 11. SQL Questions (Always Asked)
+What is primary key?
+What is foreign key?
+What is unique key?
+What are joins? Types of joins
+What is normalization?
+
+🔥 12. Spring Boot (Important for Service-Based Companies)
+What is Spring Boot?
+What is dependency injection?
+Difference: @Component, @Service, @Repository
+What is @RestController?
+What is @Autowired?
+
+⭐ BONUS (Asked in Deloitte / Persistent / Infosys)
+What is HTTP?
+GET vs POST
+What is REST API?
+What is JSON?
+What is Postman?

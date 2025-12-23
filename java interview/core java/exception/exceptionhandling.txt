@@ -1,0 +1,78 @@
+1)exception handling??
+the exception handling in java is one of the mechanism to handle the run time error so that normal flow of the application can be maintained
+
+2)what is exception??
+in java exception is an event the disrupt the normal flow of the program. it is an object which is thrown at runtime
+
+3)Advantage of exception handling??
+the core advantage of exception handling is to maintain the normal flow of the application
+
+4)type of exception??
+there are mainly two type of exception
+=>checked exception
+=>unchecked exception
+=>error
+where error is considered as unchecked exception
+
+5)checked exception??
+the classes that extend throwable class except runtime exceptiom and error are known as checked exception
+eg:- sqlexception, ioexception checked exception are checked at compile time
+
+6)unchecked exception??
+the classes that extend runtime exception are known as unchecked exception
+eg:- arithmetic exception, null pointer exception, array index out of bound exception etc
+unchecked exception are checked at runtime
+
+7) error??
+error is rerecoverable 
+eg:- outofmemoryerror, virtualmachine error, Assertion error etc
+
+8)checked vs unchecked exception??
+checked :
+=>checked exception are checked at compile time
+=>if a smethod is throwing checked exception then the method must either handle the exception or it must specify the exception using throws keyword
+example:
+ioexception
+sqlexception
+dataaccess exception
+classnotfound exception
+Invocation target exception
+MalformedURLException
+=>
+unchecked :
+=>unchecked exception are checked at runtime
+=>
+example:
+arithmetic exception
+null pointer exception
+array index out of bound exception
+illegal argument exception
+illegal state exception
+
+9)java try block??
+java try block is used to enclose the code that might throw an exception. it must be used with in the method
+java try block must be followed by either catch block or finally block or both
+
+10)java catch block??
+java catch block is used to handle the exception. it must be used after try block only. 
+you can have multiple catch block with a single try block to handle multiple exception
+
+11)java finally block??
+java finally block is a block that is used to execute important code such as closing connection, stream etc. it is always executed whether an exception is handled or not
+finally block is optional to use with try and catch block
+
+12)java throw keyword??
+java throw keyword is used to explicitly throw an exception. 
+we can throw either checked exception or unchecked exception using throw keyword.
+it is mainly used to throw custom exception
+
+13)java throws keyword??
+java throws keyword is used to declare an exception. 
+it give an information to the programmer that there may occur an exception so it is better for the programmer to provide the exception handling code so normal flow of the application can be maintained
+
+14)java custom exception??
+you can create your own exception by extending the exception class. it is known as custom exception
+or user defined exception. java custom exception are used to customize the exception according to the requirement of the application.
+By the use of custom exception we can provide meaningful message to the user
+
+

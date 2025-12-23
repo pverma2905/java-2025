@@ -1,0 +1,52 @@
+1)@Component??
+it is a class level annotation
+when we use this annotation spring do the following step
+=>find the class:spring will scan the application to find the class with @Component association
+=>create the object:spring will create the object of that class without writing extra code
+=>handle dependencies:if class need another object to work spring will automatically provide those when it create the object
+=>inject the beans:spring will also inject bean whenever its needed in youe application
+
+2)@Bean??
+it is a method level annotation
+=>explicitly create and configure bean by wrting methods annoted with @Bean inside a class annotated with @Configuration
+
+=>spring will automatically manage the lifecycle of bean inject them whatever needed and handle dependencies b/w them
+
+3)@Configuration??
+@Configuration is annotation in spring that desinates a class as a source of ben defination
+
+when we annote a class with @Configuration
+=>we are telling spring this class contains methods that define bean using the @Bean annotation
+=>spring will automatically process the class to create and configure all the beans defined with in it.
+=>@Configuration class also ensure that @Bean method is only called once and the bean instance is returend each time important for managing singleton bean   
+
+
+4)@Controller??
+it is a specialised version of @Component designed specially for handling web request in spring mvc.
+
+spring automatically look for methods in a @Controller annoted class and map HTTP request to these method (using @RequestMapping, @GetMapping etc);
+
+it also handle view resolution (return HTML pages or templates)
+
+5)@RestController??
+=>it is a specialised version of @Controller desined for restful webservice
+=>it combine the behaviour of @Controller and @ResponseBody
+
+=>you don't need to annote each method with @ResponseBody to return data like JSON
+
+=>use @RestController when building the restapi that return data (JSON XML etc) directlyinstead of views(HTML pages)
+
+6)@service??
+=>@Service is a specialization of @Component
+=>it indicate that class provide some bussiness logic with in the application
+=>@Service help clarify the intend of the class for the developer and align the best practice in code organization
+=>using @Component instead of service @Service will work the same but its more meaningful to use @Serrvice to indicate that the class provide service or bussiness logic
+
+
+7)@Repository??
+
+=>@Repository is a specialization of @Component intended specially for data access layer (DAO) classes that interact with databases
+
+=>one of the primary goal to @Repository is to provide mechanism for translating database-related exception into spring DataAccessException Hiearchy
+
+=> it reduce the complexity of error handling and make the code more readable or maintainable

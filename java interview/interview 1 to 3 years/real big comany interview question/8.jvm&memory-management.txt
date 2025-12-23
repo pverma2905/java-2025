@@ -1,0 +1,107 @@
+✅ 1. JVM architecture components
+JVM internally has these major components:
+a)ClassLoader Subsystem
+b)Runtime Data Areas
+Method Area (Metaspace in Java 8+)
+Heap
+Stack
+PC Registers
+Native Method Stack
+
+c)Execution Engine
+Interpreter
+JIT Compiler
+Garbage Collector
+Native Method Interface (JNI)
+Native Libraries
+
+✅ 2. What is heap & stack memory?
+✔️ Heap Memory
+Stores objects and instance variables
+Shared across all threads
+Managed by Garbage Collector
+
+✔️ Stack Memory
+Stores method frames, local variables, return values
+Each thread has its own stack
+Memory is freed automatically when method ends
+
+✅ 3. What is Garbage Collector (GC)?
+GC automatically removes unused objects from heap memory to avoid memory overflow.
+Key purpose:
+Free outdated objects
+Prevent memory leaks
+Optimize performance
+
+✅ 4. What is minor and major GC?
+✔️ Minor GC
+Cleans Young Generation (Eden + Survivor spaces)
+Happens frequently
+Very fast
+
+✔️ Major GC (Old GC / Full GC)
+Cleans Old Generation + Metaspace
+Slow and can pause the application
+Happens less frequently
+
+✅ 5. What is ClassLoader?
+A ClassLoader loads .class files into the JVM memory.
+Types:
+=>Bootstrap ClassLoader (Loads core Java classes)
+=>Extension ClassLoader
+=>Application/System ClassLoader (Loads user classes)
+
+✅ 6. What are strong, weak, soft references?
+✔️ Strong Reference (default)
+String s = new String("Hello");
+GC never removes a strongly referenced object unless reference is removed.
+
+✔️ Soft Reference
+SoftReference<String> ref = new SoftReference<>(new String("Hello"));
+GC removes them only when memory is low → used for caching.
+
+✔️ Weak Reference
+WeakReference<String> ref = new WeakReference<>(new String("Hello"));
+GC removes weak reference objects immediately on next GC cycle.
+
+Used in:
+WeakHashMap
+
+✅ 7. What is Metaspace? (Java 8+)
+=>Stores class metadata (class names, methods, constants)
+=>Replaced PermGen in Java 8
+=>Allocated in native memory, not JVM heap
+=>Expands dynamically
+
+✅ 8. What causes memory leaks in Java?
+Common causes:
+=>Unclosed resources (Connections, Streams)
+=>Static references holding large objects
+=>Listeners not removed
+=>Inner classes capturing outer objects
+=>Caches without eviction
+=>Poorly written singleton objects
+=>ThreadLocal not removed
+
+✅ 9. What is finalize() method?
+
+=>Called by GC before object is destroyed
+=>Used to release resources
+=>Deprecated (unreliable + slow)
+Better options:
+=>try-with-resources
+=>AutoCloseable
+
+✅ 10. How to improve memory performance?
+🔥 Best practices:
+=>Use StringBuilder instead of String + in loops
+=>Avoid unnecessary object creation
+=>Use object pooling only when needed
+=>Use WeakReference / SoftReference for caches
+=>Close resources using try-with-resources
+=>Remove listeners, observers
+=>Use proper data structures (e.g., ArrayList over LinkedList)
+=>Tune JVM memory parameters:
+-Xms512m -Xmx2g -XX:+UseG1GC
+=>Avoid storing large objects in static variables
+=>Use profilers: VisualVM, JProfiler, YourKit

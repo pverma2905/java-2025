@@ -1,0 +1,94 @@
+✅ 1. What is a thread?
+A thread is the smallest unit of execution in a program.
+It runs independently, sharing the same memory of the process.
+
+✅ 2. Process vs Thread
+Feature	Process	Thread
+Definition	Independent executing program	Smallest execution unit inside a process
+Memory	Has its own memory	Shares memory with other threads
+Communication	Slower (IPC needed)	Faster (shared memory)
+Creation	Expensive	Lightweight
+
+✅ 3. How to create a thread in Java?
+✔️ Way 1: Extending Thread class
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread running...");
+    }
+}
+
+new MyThread().start();
+
+✔️ Way 2: Implementing Runnable (Preferred)
+class MyTask implements Runnable {
+    public void run() {
+        System.out.println("Runnable running...");
+    }
+}
+
+new Thread(new MyTask()).start();
+
+✅ 4. Runnable vs Thread
+Runnable	Thread
+Interface	Class
+Can extend another class	Can't extend another class (single inheritance)
+Better for reuse	Less flexible
+Used with Thread object	Directly calling start()
+Conclusion: Runnable is better and preferred.
+
+✅ 5. What is synchronization?
+Synchronization is a mechanism to control multiple threads from accessing shared resources at the same time.
+Prevents:
+Race conditions
+Inconsistent data
+Example:
+synchronized void print() {
+    // critical section
+}
+
+✅ 6. What is deadlock?
+Deadlock occurs when two or more threads are waiting on each other forever, causing the program to freeze.
+Example situation:
+Thread A holds Lock1, waiting for Lock2
+Thread B holds Lock2, waiting for Lock1
+
+✅ 7. What is race condition?
+A race condition happens when multiple threads try to access and modify shared data at the same time → leads to inconsistent results.
+Example:
+
+count++; // not thread-safe
+
+✅ 8. What is volatile keyword?
+volatile ensures:
+Variable is read from main memory, not thread-local cache
+Guarantees visibility, NOT atomicity
+Example:
+
+volatile boolean flag = true;
+
+❗ volatile does NOT make operations thread-safe.
+
+(Only ensures visibility, not locking.)
+
+✅ 9. What is ExecutorService?
+ExecutorService is a framework for managing and controlling thread execution.
+Benefits:
+Thread pooling
+Reuse of threads
+Easier task submission
+Example:
+
+ExecutorService service = Executors.newFixedThreadPool(3);
+service.submit(() -> System.out.println("Task"));
+service.shutdown();
+
+✅ 10. What is a daemon thread?
+A daemon thread is a background thread that runs in the JVM to support tasks like:
+Garbage Collection
+Clean-up tasks
+JVM exits when only daemon threads are left.
+Example:
+
+Thread t = new Thread(() -> {});
+t.setDaemon(true);
+t.start();

@@ -1,0 +1,156 @@
+1)What is Java Stream?
+
+A Stream is a sequence of data elements supporting functional-style operations (map, filter, reduce).
+It does not store data, it processes it.
+
+2)Difference between Stream and Collection?
+Collection	Stream
+Stores data	Does NOT store data
+Can be modified	Cannot modify source
+External iteration (for loop)	Internal iteration
+Can be reused	Stream is single-use
+
+3)What are Intermediate and Terminal operations?
+Intermediate (returns Stream):
+map()
+filter()
+sorted()
+distinct()
+limit()
+skip()
+peek()
+
+Terminal (closes stream):
+forEach()
+collect()
+reduce()
+count()
+min(), max(), anyMatch()…
+
+4)What is lazy evaluation in Stream?
+Intermediate operations execute only when a terminal operation is called.
+Stream.of(1,2,3)
+      .filter(n -> {
+           System.out.println("filtering " + n);
+           return n % 2 == 0;
+      });
+
+
+👉 Nothing prints until terminal operation is used.
+
+5)Can a Stream be reused?
+❌ No, Streams are consumable once.
+Stream<Integer> s = List.of(1,2,3).stream();
+s.forEach(System.out::println);
+s.forEach(System.out::println);  // ERROR
+
+6) What is map() vs flatMap()?
+map() → transforms each element
+List<String> names = List.of("ram", "shyam");
+
+names.stream()
+     .map(String::toUpperCase)
+     .toList();
+
+flatMap() → flattens nested lists
+List<List<Integer>> list = List.of(
+    List.of(1,2),
+    List.of(3,4)
+);
+
+List<Integer> result = list.stream()
+      .flatMap(l -> l.stream())
+      .toList();
+// [1,2,3,4]
+
+7)What is Optional? How is it used in Streams?
+Used to avoid NullPointerException.
+Example:
+
+Optional<Integer> max = List.of(1,2,3).stream().max(Integer::compare);
+
+8) What is reduce()?
+Used to combine elements into a single value.
+int sum = List.of(1,2,3,4).stream()
+               .reduce(0, (a,b) -> a + b);
+
+9) How to convert List to Map using Streams?
+Map<Integer, String> map =
+    list.stream().collect(
+       Collectors.toMap(
+            Student::getId,
+            Student::getName
+       )
+    );
+
+10) How to remove duplicates using Stream?
+list.stream().distinct().toList();
+
+11) Parallel Stream vs Normal Stream?
+Normal Stream	Parallel Stream
+Single thread	Multi-thread
+Slower for large data	Faster for large data
+Ordered	May not maintain order
+stream()	parallelStream()
+
+Use parallel only for CPU-intensive tasks.
+
+12) What is short-circuiting in Streams?
+Some operations stop processing early:
+findFirst()
+findAny()
+anyMatch()
+allMatch()
+noneMatch()
+limit()
+
+Example:
+stream.anyMatch(n -> n > 10);
+Stream stops as soon as condition is true.
+
+13)What is Collectors.groupingBy()?
+Map<String, List<Student>> groups =
+    students.stream()
+            .collect(Collectors.groupingBy(Student::getDepartment));
+
+14)How to sort using Streams?
+list.stream()
+    .sorted((a,b) -> a.getAge() - b.getAge())
+    .toList();
+
+15)What is peek()? When to avoid it?
+
+Used for debugging.
+
+list.stream()
+    .peek(System.out::println)
+    .filter(x -> x > 10)
+    .toList();
+
+
+❌ Don’t use for modifying data — not guaranteed.
+
+16)How to convert Stream to Array?
+String[] arr = list.stream().toArray(String[]::new);
+
+17)How to get the second-highest number using Streams?
+int second = list.stream()
+    .sorted(Comparator.reverseOrder())
+    .skip(1)
+    .findFirst()
+    .get();
+
+18)What is the use of Stream.of()?
+Stream<Integer> s = Stream.of(1,2,3,4);
+
+19)What is difference between findFirst() and findAny()?
+Method	Usage
+findFirst()	Always returns first element (ordered)
+findAny()	Returns any element (faster in parallel streams)
+
+20)Why Streams are functional?
+Because they use:
+Lambda expressions
+Functional interfaces
+Immutable data
+No side effects

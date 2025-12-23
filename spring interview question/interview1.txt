@@ -1,0 +1,52 @@
+# spring framework to develop
+
+##########Feature of spring framework#################
+
+1)what is ioc??
+it manages the lifecycle and configuration of application objects(beans) make it easier to manage dependencies and object creation
+
+benifits:Loose coupling, testability, reusability, modular design
+
+2)what is dependency injection??
+DI is a way to inject the dependencies rather than having to create or manage them explicitly. it is achevied through spring ioc container which is responsible for creating and managing object known as beans
+
+3)types of dependency injection??
+=>constructor injection
+=>setter injection
+=>field enjection
+
+
+##############summary##########
+=>IOC is reponsible for creating and managing beans
+=>DI(Dependency injection) is reponsible for injecting the creting beans into other beans where they are needed
+
+4)Aspect Oriented programming??
+AOP help seprate cross cutting concern (like logging, transaction management, security) from bussiness logic. it allow you to add additional behaviour to code without modifying the code itself
+
+5)spring mvc??
+A framework for building web application. it allow model view controller design pattern .it develop of web application by providing and efficient way to handle http request and reponse
+
+6)Transaction management??
+it easier to handle database transaction in our application.
+by using spring transaction management abatraction we can focus on our bussiness logic without worring about the complex detail of transaction management. it simplifies the process , reduce biler plate code and ensure that your transaction are handled consistently across our application
+
+7)spring security???
+A powerfull and customizble authentication and authorization framework spring security handle security concern at all the layer from the web layer to the method level
+
+8)spring boot??
+it simplifies the development of new spring application. it comes with embedded server(like tomcat), auto-configuration and production ready feature such as metrics and health checks
+
+9) differnce b/w spring framweork and spring boot??
+spring framework:-
+=>General purpose, modular framework
+=>Manual, XML/java based configuaration
+=>require explicit setup and configuaration
+=>typically deployed as WAR on an external server
+=>suitable for complex, enterprise lvel application
+
+spring boot:-
+=>simplifies spring development with auto configuration
+=>Auto-configuration
+=>convension over configuration. rapid development
+=>standalone executable jar with embedded server
+=>ideal for quick development and microservice    

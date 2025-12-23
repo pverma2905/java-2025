@@ -1,0 +1,149 @@
+⭐ Advanced Level Questions
+1) How HashMap works in Java 8 vs Java 7? (Most asked!)
+Java 7
+Collision handled using LinkedList
+Buckets: array of Entry<K,V>
+Structure:
+Array → LinkedList
+If many collisions → time complexity degrades to O(n) (worst case).
+
+Java 8
+Collision handled using LinkedList + Red-Black Tree
+Buckets: array of Node<K,V>
+If bucket size > 8 → linked list becomes a red-black tree
+If size falls below 6 → back to linked list
+Worst case time becomes O(log n)
+➡ Major improvement: Treeing reduces collision impact.
+
+2) What is a Balanced Tree (Red-Black Tree) in TreeMap?
+TreeMap uses Red-Black Tree, a self-balancing binary search tree.
+Key features:
+Every node is either red or black
+The longest path is not more than 2x the shortest path
+Ensures operations like search/insert/delete are O(log n)
+This balancing guarantees consistent performance.
+
+3) What is Spliterator? How is it different from Iterator?
+✔ Spliterator
+A special iterator introduced in Java 8 to support:
+Parallel iteration
+Stream API
+Key method: trySplit() → splits collection for parallel processing.
+
+✔ Iterator vs Spliterator
+Iterator	                           Spliterator
+Single direction	                   Can split itself
+No parallel iteration	               Supports parallelism
+Older	                               New in Java 8
+Used in Collections	Used by Stream API
+
+4. What is Stream API and how it uses Collections?
+Stream API (Java 8) is used for functional-style operations on collections.
+Examples:
+=>filter()
+=>map()
+=>sorted()
+=>collect()
+
+Streams do not store data → they operate on data from:
+=>Collections
+=>Arrays
+=>I/O channels
+
+Benefits:
+Lazy processing
+Easy parallelism (parallelStream())
+
+5. Explain ConcurrentModificationException.
+Occurs when:
+You modify a collection while iterating over it using a fail-fast iterator.
+Example:
+for (String s : list) {
+    list.remove(s);  // throws CME
+}
+Reason:
+Iterator detects structural modification by comparing modCount.
+
+6. What is IdentityHashMap?
+A Map where:
+Keys are compared using reference equality (==)
+Not using equals()
+Use case:
+Caches
+Serialization frameworks
+Identity-based lookups
+
+7. What is WeakHashMap?
+A Map where keys are weakly referenced.
+If key object has no strong reference, GC automatically removes the entry.
+Used for:
+Caches
+Memory-sensitive maps
+
+8. Difference between WeakHashMap and HashMap
+WeakHashMap	                                        HashMap
+Keys are weak references	                        Keys are strong references
+Auto-removes entries when keys are GC eligible	    Entries stay until manually removed
+Memory efficient	                                Not memory efficient
+Good for caches	                                    General usage
+
+9. How does the garbage collector interact with WeakHashMap?
+Steps:
+If a key has no strong reference outside the map
+GC marks it as weakly reachable
+GC removes the key
+Entry is automatically removed from map
+This prevents memory leaks.
+
+10. Why Collections.synchronizedList is slower?
+Because:
+It uses global lock on entire list
+Each method (add, remove, get) is synchronized
+Only one thread can access at a time
+This leads to high contention.
+
+11. Difference between synchronized collections and concurrent collections
+Synchronized Collection	                 Concurrent Collection
+Entire collection locked	             Fine-grained locking
+Methods synchronized	                 Advanced concurrency techniques
+Slower	                                 Faster
+Example: Collections.synchronizedList	 Example: ConcurrentHashMap
+Fail-fast	                             Fail-safe
+
+12. What is Immutable Collection? (List.of, Set.of, Map.of)
+Introduced in Java 9.
+Features:
+Cannot modify (no add, remove)
+Null elements not allowed
+Fast, memory-efficient
+Thread-safe
+
+Example:
+List<Integer> list = List.of(1, 2, 3);
+
+13. Difference between unmodifiable and immutable collections
+Unmodifiable	                                   Immutable
+Wrapper around modifiable collection	           Truly immutable
+Data can change if original collection changes	   No one can change data
+Example: Collections.unmodifiableList(list)	       List.of()
+Not thread-safe	                                   Thread-safe
+
+14. What is EnumSet and EnumMap? Why are they fast?
+✔ EnumSet
+A Set designed exclusively for enum types.
+Internally uses bit vectors → extremely fast.
+
+✔ EnumMap
+A Map with enum keys.
+Internally uses an array for storing values.
+Also extremely fast due to direct indexing.
+
+✔ Why fast?
+No hashing
+No tree balancing
+Uses simple bit/array operations
+
+Use cases:
+State machines
+Flags
+Configurations
