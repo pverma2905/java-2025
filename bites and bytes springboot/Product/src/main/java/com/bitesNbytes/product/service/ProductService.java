@@ -4,6 +4,7 @@ import com.bitesNbytes.product.dto.CategoryDTO;
 import com.bitesNbytes.product.dto.ProductDTO;
 import com.bitesNbytes.product.entity.Category;
 import com.bitesNbytes.product.entity.Product;
+import com.bitesNbytes.product.exception.CategoryNotFoundException;
 import com.bitesNbytes.product.mapper.ProductMapper;
 import com.bitesNbytes.product.repository.CategoryRepository;
 import com.bitesNbytes.product.repository.ProductRepository;
@@ -20,7 +21,7 @@ public class ProductService {
 
     public ProductDTO createProduct(ProductDTO productDTO){
       Category category = categoryRepository.findById(productDTO.getCategoryId())
-                .orElseThrow(()-> new RuntimeException("Category Not Found"));
+                .orElseThrow(()-> new CategoryNotFoundException("Category id " +productDTO.getCategoryId()+ " Not Found"));
 
       //DTO to entity
 

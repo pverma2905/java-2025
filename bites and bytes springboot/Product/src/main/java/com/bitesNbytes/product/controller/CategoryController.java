@@ -1,6 +1,7 @@
 package com.bitesNbytes.product.controller;
 
 import com.bitesNbytes.product.dto.CategoryDTO;
+import com.bitesNbytes.product.exception.CategoryAlreadyExistsException;
 import com.bitesNbytes.product.service.CategoryService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,7 +23,14 @@ public class CategoryController {
 
     //create category
     @PostMapping
-    public ResponseEntity<CategoryDTO> createCategory(@RequestBody CategoryDTO categoryDTO){
+    public ResponseEntity<?> createCategory(@RequestBody CategoryDTO categoryDTO){
+//        try{
+//            CategoryDTO savedCategory = categoryService.createCategory(categoryDTO);
+//            return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
+//        } catch (CategoryAlreadyExistsException ex){
+//            return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+//        }
+
         return new ResponseEntity<>(categoryService.createCategory(categoryDTO), HttpStatus.CREATED);
     }
     //get category by id

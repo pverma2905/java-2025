@@ -2,6 +2,7 @@ package com.bitesNbytes.product.service;
 
 import com.bitesNbytes.product.dto.CategoryDTO;
 import com.bitesNbytes.product.entity.Category;
+import com.bitesNbytes.product.exception.CategoryAlreadyExistsException;
 import com.bitesNbytes.product.mapper.CategoryMapper;
 import com.bitesNbytes.product.repository.CategoryRepository;
 import lombok.AllArgsConstructor;
@@ -18,6 +19,10 @@ public class CategoryService {
 
     // create category
     public CategoryDTO createCategory(CategoryDTO categoryDTO){
+        Optional<Category> optionalCategory = categoryRepository.findByName(categoryDTO.getName());
+        if(optionalCategory.isPresent()){
+            throw new CategoryAlreadyExistsException("Category "+ categoryDTO.getName() +" already exists!");
+        }
         //DTO to entity
         Category category = CategoryMapper.toCategoryEntity(categoryDTO);
         category = categoryRepository.save(category);
